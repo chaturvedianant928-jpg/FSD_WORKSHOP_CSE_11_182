@@ -1,6 +1,6 @@
 import { Router } from "express";
 import mongoose from "mongoose";
-import Leave from "../models/Leave.js";
+import Leave from "../models/Leaves.js";
 import Employee from "../models/Employee.js";
 
 const router = Router();
