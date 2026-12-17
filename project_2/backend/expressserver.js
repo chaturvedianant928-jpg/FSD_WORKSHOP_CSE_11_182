@@ -8,6 +8,7 @@ import attendanceRoutes from "./routes/attendanceRoutes.js";
 import leavesRoutes from "./routes/leavesRoutes.js";
 import payrollRoutes from "./routes/payrollRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 const app = express();
 const port = 3000;
@@ -25,6 +26,7 @@ app.use("/api/attendance", attendanceRoutes);
 app.use("/api/leaves", leavesRoutes);
 app.use("/api/payroll", payrollRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 await connectDB();
 
