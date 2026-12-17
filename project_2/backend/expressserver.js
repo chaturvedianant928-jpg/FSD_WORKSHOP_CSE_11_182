@@ -7,6 +7,7 @@ import departmentRoutes from "./routes/departmentRoutes.js";
 import attendanceRoutes from "./routes/attendanceRoutes.js";
 import leavesRoutes from "./routes/leavesRoutes.js";
 import payrollRoutes from "./routes/payrollRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 const port = 3000;
@@ -23,14 +24,7 @@ app.use("/api/departments", departmentRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/leaves", leavesRoutes);
 app.use("/api/payroll", payrollRoutes);
-
-app.post("/api/auth/login", (req, res) => {
-    res.status(501).json({ message: "Login endpoint pending" });
-});
-
-app.post("/api/auth/register", (req, res) => {
-    res.status(501).json({ message: "Register endpoint pending" });
-});
+app.use("/api/auth", authRoutes);
 
 await connectDB();
 
