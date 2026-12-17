@@ -34,6 +34,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import connectDB from "./db.js";
+import employeeRoutes from "./routes/employeeRoutes.js";
 
 const app = express();
 const port = 3000;
@@ -45,9 +46,7 @@ app.get("/", (req, res) => {
     res.json({ status: "ok", message: "HRMS API running" });
 });
 
-app.get("/api/employees", (req, res) => {
-    res.send("Employee management system");
-});
+app.use("/api/employees", employeeRoutes);
 
 app.post("/api/auth/login", (req, res) => {
     res.status(501).json({ message: "Login endpoint pending" });
@@ -55,18 +54,6 @@ app.post("/api/auth/login", (req, res) => {
 
 app.post("/api/auth/register", (req, res) => {
     res.status(501).json({ message: "Register endpoint pending" });
-});
-
-app.post("/api/employees", (req, res) => {
-    res.status(501).json({ message: "Create employee endpoint pending" });
-});
-
-app.put("/api/employees/:id", (req, res) => {
-    res.status(501).json({ message: "Update employee endpoint pending" });
-});
-
-app.delete("/api/employees/:id", (req, res) => {
-    res.status(501).json({ message: "Delete employee endpoint pending" });
 });
 
 app.get("/api/departments", (req, res) => {
