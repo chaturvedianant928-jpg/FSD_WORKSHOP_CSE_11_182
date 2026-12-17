@@ -36,6 +36,7 @@ import cors from "cors";
 import connectDB from "./db.js";
 import employeeRoutes from "./routes/employeeRoutes.js";
 import departmentRoutes from "./routes/departmentRoutes.js";
+import attendanceRoutes from "./routes/attendanceRoutes.js";
 
 const app = express();
 const port = 3000;
@@ -49,6 +50,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/employees", employeeRoutes);
 app.use("/api/departments", departmentRoutes);
+app.use("/api/attendance", attendanceRoutes);
 
 app.post("/api/auth/login", (req, res) => {
     res.status(501).json({ message: "Login endpoint pending" });
@@ -56,14 +58,6 @@ app.post("/api/auth/login", (req, res) => {
 
 app.post("/api/auth/register", (req, res) => {
     res.status(501).json({ message: "Register endpoint pending" });
-});
-
-app.post("/api/attendance/checkin", (req, res) => {
-    res.status(501).json({ message: "Check-in endpoint pending" });
-});
-
-app.post("/api/attendance/checkout", (req, res) => {
-    res.status(501).json({ message: "Check-out endpoint pending" });
 });
 
 app.post("/api/leaves", (req, res) => {
